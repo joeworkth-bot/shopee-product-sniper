@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Shopee Sniper V2 — Automatic Collector",
+  "version": "0.1.0",
+  "description": "Dedicated local collector for scheduled Shopee store scans. Pair with the V2 Host before use.",
+  "permissions": ["alarms", "storage", "scripting"],
+  "host_permissions": ["https://shopee.co.th/*", "https://affiliate.shopee.co.th/*", "http://127.0.0.1:17643/*"],
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "options_page": "options.html",
+  "action": { "default_title": "V2 Automatic Collector" }
+}

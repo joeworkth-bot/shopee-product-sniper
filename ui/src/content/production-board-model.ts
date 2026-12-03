@@ -1,0 +1,14 @@
+import type {ContentJob} from '../../../src/content/contracts.js';
+export type BoardLane='prepare'|'queue'|'active'|'review'|'ready'|'attention';
+export const boardLanes:Array<{id:BoardLane;label:string;detail:string}>=[{id:'prepare',label:'เตรียมงาน',detail:'ร่างและเตรียมข้อมูล'},{id:'queue',label:'รอผลิต',detail:'เข้าคิวหรือพักรับผล'},{id:'active',label:'กำลังผลิต',detail:'ส่งคำขอและรับผลเดิม'},{id:'review',label:'ตรวจความพร้อม',detail:'เตรียมคลิปและแคปชั่น'},{id:'ready',label:'พร้อมใช้งาน',detail:'ตรวจไฟล์พร้อมส่งต่อ'},{id:'attention',label:'ต้องจัดการ',detail:'ตรวจข้อมูลหรือแก้ไข'}];
+export function laneFor(job:ContentJob,manualIds:ReadonlySet<string>=new Set()):BoardLane{if(manualIds.has(job.id)||job.state==='WAITING'&&!!job.error)return 'attention';switch(job.state){case 'DRAFT':case 'PREPARING':case 'READY':return 'prepare';case 'QUEUED':case 'DEFERRED':return 'queue';case 'SUBMITTING':case 'SUBMITTED':case 'WAITING':case 'DOWNLOADED':return 'active';case 'NEEDS_REVIEW':return 'review';case 'APPROVED':return 'ready';default:return 'attention';}}
+/** Keep distinct batches and channels. Only replace revisions within one job lineage. */
+export function latestBoardJobs(jobs:ContentJob[]){const byId=new Map<string,ContentJob>();for(const job of jobs){const current=byId.get(job.id);if(!current||job.updatedAt>current.updatedAt)byId.set(job.id,job);}const latest=new Map<string,ContentJob>();for(const job of byId.values()){const key=[job.batchId,job.product.shopId,job.product.itemId,job.channelId].join(':');const current=latest.get(key);if(!current||job.revision>current.revision||job.revision===current.revision&&job.createdAt>current.createdAt)latest.set(key,job);}return [...latest.values()].sort((a,b)=>a.createdAt.localeCompare(b.createdAt)||a.id.localeCompare(b.id));}
+export function filterBoardJobs(jobs:ContentJob[],query:string,channel:string,date:'today'|'backlog'|'all',todayIds:ReadonlySet<string>){const search=query.trim().toLocaleLowerCase('th');return latestBoardJobs(jobs).filter(j=>j.state!=='CANCELLED'&&(!channel||j.channelId===channel)&&(date==='all'||todayIds.has(j.id)===(date==='today'))&&(!search||[j.product.title,j.product.shopId,j.product.itemId,j.channel.name,j.channel.publishingAccountId??''].join(' ').toLocaleLowerCase('th').includes(search)));}
+
+/** Keep focused rows in place through polling. Only explicit sort/filter changes reorder existing IDs. */
+export function productionOrder(previous:string[],jobs:ContentJob[],attention:ReadonlySet<string>,reset=false):string[]{
+ const present=new Set(jobs.map(j=>j.id)),kept=reset?[]:previous.filter(id=>present.has(id)),known=new Set(kept);
+ const added=jobs.filter(j=>!known.has(j.id)).sort((a,b)=>Number(laneFor(b,attention)==='attention')-Number(laneFor(a,attention)==='attention')||a.createdAt.localeCompare(b.createdAt)||a.id.localeCompare(b.id));
+ return [...kept,...added.map(j=>j.id)];
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+ui/dist/
+/windows/
+data/
+output/
+*.local.json
+*.log
+.env*
+!.env.example
+
+# Generated Python bytecode (leave active worker caches in place).
+__pycache__/
+*.py[cod]

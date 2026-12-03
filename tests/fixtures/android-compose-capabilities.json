@@ -1,0 +1,954 @@
+[
+  {
+    "phone": "Redmi",
+    "phase": "dim",
+    "version": "3.83.36",
+    "sourceXmlSha256": "08dd8423dc00afeb2f56199180d9176d24fb1a215ea61051123543bf3fc25523",
+    "sourcePngSha256": "0386dd29b102755cb950b127b4433e7d4dd035fea1b8c0a77b2bf77bcdf39001",
+    "xml": "<hierarchy><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/hide_key_layout\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/publish_container\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_title_layout\" text=\"\" bounds=\"[0,68][720,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_left\" text=\"\" bounds=\"[0,68][83,156]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_top_back\" text=\"เพิ่มแคปชั่น\" bounds=\"[99,68][271,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_view\" text=\"\" bounds=\"[0,157][720,489]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_select_cover\" text=\"เลือกภาพปก\" bounds=\"[32,403][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_container\" text=\"\" bounds=\"[256,189][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption\" text=\"\" bounds=\"[256,189][720,383]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.EditText\" resource-id=\"com.shopee.th.dfpluginshopee16:id/et_caption\" text=\"ทดสอบความเข้ากันได้ #ShopeeVideoTH\" bounds=\"[256,189][720,383]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_text_bottom\" text=\"\" bounds=\"[256,403][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption_bottom\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_hashtag_container\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_symbol\" text=\"#\" bounds=\"[280,413][295,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_txt\" text=\"แฮชแท็ก\" bounds=\"[301,413][391,447]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_content_num\" text=\"146/150\" bounds=\"[632,413][720,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_overlay\" text=\"\" bounds=\"[0,489][720,1506]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/add_product_panel_view\" text=\"\" bounds=\"[0,489][720,587]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_title\" text=\"เพิ่มสินค้า\" bounds=\"[24,518][138,557]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_add_product_symbol\" text=\"\" bounds=\"[408,513][656,563]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_product_symbol\" text=\"\" bounds=\"[424,521][458,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_tip\" text=\"แตะเพื่อเพิ่มสินค้า\" bounds=\"[466,521][640,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_right_arrow\" text=\"\" bounds=\"[664,522][696,554]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_container\" text=\"\" bounds=\"[0,587][720,1380]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_allow_reuse\" text=\"\" bounds=\"[0,587][720,724]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_allow_reuse\" text=\"อนุญาตให้นำเนื้อหาไปใช้ซ้ำหรือเผยแพร่ต่อ\" bounds=\"[32,617][537,656]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_reuse_tips\" text=\"Duet, ตัดต่อ, สติกเกอร์, และคลิป\" bounds=\"[32,660][353,694]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/allow_reuse_toggle\" text=\"\" bounds=\"[596,629][688,681]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_device_toggle\" text=\"\" bounds=\"[0,724][720,836]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_device_toggle\" text=\"บันทึกลงในโทรศัพท์\" bounds=\"[32,754][268,793]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/save_device_toggle\" text=\"\" bounds=\"[596,754][688,806]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_label_panel\" text=\"\" bounds=\"[0,836][720,1089]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_ai_generated_text\" text=\"\" bounds=\"[32,866][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_title\" text=\"ครีเอเตอร์เพิ่มป้ายกำกับ AI ไปยังเนื้อหานี้\" bounds=\"[32,866][572,905]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_desc\" text=\"เปิดใช้งานตัวเลือกนี้หากวิดีโอของคุณมีเนื้อหาที่สร้างขึ้นหรือปรับปรุงด้วย AI เช่น ภาพ เสียง อวตาร หรือสคริปต์ โดยจะมีการแสดงป้ายกำกับ AI ให้ผู้ชมเห็นบนวิดีโอของคุณ เรียนรู้เพิ่มเติม\" bounds=\"[32,909][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_toggle\" text=\"\" bounds=\"[596,936][688,988]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_panel\" text=\"\" bounds=\"[0,1095][720,1191]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_share_panel\" text=\"แชร์อัตโนมัติไปยัง\" bounds=\"[32,1123][243,1162]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/share_panel_view\" text=\"\" bounds=\"[592,1113][688,1173]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_facebook\" text=\"\" bounds=\"[628,1113][688,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_post\" text=\"\" bounds=\"[0,1374][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_drafts_box\" text=\"แบบร่าง\" bounds=\"[24,1390][114,1490]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_post\" text=\"โพสต์\" bounds=\"[138,1390][688,1483]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /></hierarchy>",
+    "pixels": [
+      {
+        "x": 612,
+        "y": 655,
+        "rgba": [
+          5,
+          119,
+          28,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 655,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 655,
+        "rgba": [
+          5,
+          119,
+          28,
+          255
+        ]
+      },
+      {
+        "x": 16,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 704,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 360,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 48,
+        "y": 773,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 252,
+        "y": 773,
+        "rgba": [
+          78,
+          78,
+          78,
+          255
+        ]
+      },
+      {
+        "x": 150,
+        "y": 773,
+        "rgba": [
+          95,
+          95,
+          95,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 780,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 780,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 962,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 962,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 962,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1135,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      },
+      {
+        "x": 650,
+        "y": 1131,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 654,
+        "y": 1139,
+        "rgba": [
+          138,
+          138,
+          138,
+          255
+        ]
+      },
+      {
+        "x": 646,
+        "y": 1143,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1147,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      }
+    ],
+    "width": 720,
+    "height": 1600,
+    "caption": "ทดสอบความเข้ากันได้ #ShopeeVideoTH"
+  },
+  {
+    "phone": "Redmi",
+    "phase": "normal",
+    "version": "3.83.36",
+    "sourceXmlSha256": "f2bf66c8cf138a5b0103ec82d5d7d05af95ce1f698a57eba823f378baad2d4d7",
+    "sourcePngSha256": "70473f36a01e9b9c8a2faf91f136bcddaaba18043564247486588a29c4eaf95a",
+    "xml": "<hierarchy><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/hide_key_layout\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/publish_container\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_title_layout\" text=\"\" bounds=\"[0,68][720,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_left\" text=\"\" bounds=\"[0,68][83,156]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_top_back\" text=\"เพิ่มแคปชั่น\" bounds=\"[99,68][271,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_view\" text=\"\" bounds=\"[0,157][720,489]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_select_cover\" text=\"เลือกภาพปก\" bounds=\"[32,403][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_container\" text=\"\" bounds=\"[256,189][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption\" text=\"\" bounds=\"[256,189][720,383]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.EditText\" resource-id=\"com.shopee.th.dfpluginshopee16:id/et_caption\" text=\"ทดสอบความเข้ากันได้ #ShopeeVideoTH\" bounds=\"[256,189][720,383]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_text_bottom\" text=\"\" bounds=\"[256,403][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption_bottom\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_hashtag_container\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_symbol\" text=\"#\" bounds=\"[280,413][295,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_txt\" text=\"แฮชแท็ก\" bounds=\"[301,413][391,447]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_content_num\" text=\"146/150\" bounds=\"[632,413][720,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/add_product_panel_view\" text=\"\" bounds=\"[0,489][720,587]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_title\" text=\"เพิ่มสินค้า\" bounds=\"[24,518][138,557]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_add_product_symbol\" text=\"\" bounds=\"[408,513][656,563]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_product_symbol\" text=\"\" bounds=\"[424,521][458,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_tip\" text=\"แตะเพื่อเพิ่มสินค้า\" bounds=\"[466,521][640,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_right_arrow\" text=\"\" bounds=\"[664,522][696,554]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_container\" text=\"\" bounds=\"[0,587][720,1380]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_allow_reuse\" text=\"\" bounds=\"[0,587][720,724]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_allow_reuse\" text=\"อนุญาตให้นำเนื้อหาไปใช้ซ้ำหรือเผยแพร่ต่อ\" bounds=\"[32,617][537,656]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_reuse_tips\" text=\"Duet, ตัดต่อ, สติกเกอร์, และคลิป\" bounds=\"[32,660][353,694]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/allow_reuse_toggle\" text=\"\" bounds=\"[596,629][688,681]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_device_toggle\" text=\"\" bounds=\"[0,724][720,836]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_device_toggle\" text=\"บันทึกลงในโทรศัพท์\" bounds=\"[32,754][268,793]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/save_device_toggle\" text=\"\" bounds=\"[596,754][688,806]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_label_panel\" text=\"\" bounds=\"[0,836][720,1089]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_ai_generated_text\" text=\"\" bounds=\"[32,866][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_title\" text=\"ครีเอเตอร์เพิ่มป้ายกำกับ AI ไปยังเนื้อหานี้\" bounds=\"[32,866][572,905]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_desc\" text=\"เปิดใช้งานตัวเลือกนี้หากวิดีโอของคุณมีเนื้อหาที่สร้างขึ้นหรือปรับปรุงด้วย AI เช่น ภาพ เสียง อวตาร หรือสคริปต์ โดยจะมีการแสดงป้ายกำกับ AI ให้ผู้ชมเห็นบนวิดีโอของคุณ เรียนรู้เพิ่มเติม\" bounds=\"[32,909][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_toggle\" text=\"\" bounds=\"[596,936][688,988]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_panel\" text=\"\" bounds=\"[0,1095][720,1191]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_share_panel\" text=\"แชร์อัตโนมัติไปยัง\" bounds=\"[32,1123][243,1162]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/share_panel_view\" text=\"\" bounds=\"[592,1113][688,1173]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_facebook\" text=\"\" bounds=\"[628,1113][688,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_post\" text=\"\" bounds=\"[0,1374][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_drafts_box\" text=\"แบบร่าง\" bounds=\"[24,1390][114,1490]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_post\" text=\"โพสต์\" bounds=\"[138,1390][688,1483]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /></hierarchy>",
+    "pixels": [
+      {
+        "x": 612,
+        "y": 655,
+        "rgba": [
+          9,
+          198,
+          47,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 655,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 655,
+        "rgba": [
+          9,
+          198,
+          47,
+          255
+        ]
+      },
+      {
+        "x": 16,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 704,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 360,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 48,
+        "y": 773,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 252,
+        "y": 773,
+        "rgba": [
+          130,
+          130,
+          130,
+          255
+        ]
+      },
+      {
+        "x": 150,
+        "y": 773,
+        "rgba": [
+          159,
+          159,
+          159,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 780,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 780,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 962,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 962,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 962,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1135,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      },
+      {
+        "x": 650,
+        "y": 1131,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 654,
+        "y": 1139,
+        "rgba": [
+          230,
+          230,
+          230,
+          255
+        ]
+      },
+      {
+        "x": 646,
+        "y": 1143,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1147,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      }
+    ],
+    "width": 720,
+    "height": 1600,
+    "caption": "ทดสอบความเข้ากันได้ #ShopeeVideoTH"
+  },
+  {
+    "phone": "POCO",
+    "phase": "dim",
+    "version": "3.83.36",
+    "sourceXmlSha256": "021e080d2b19ffc7b42302c560b54ac727aa2a9ad0b2275029c7f566735a2664",
+    "sourcePngSha256": "9f99367d80ff59894ab8c65178b531f9f0de837e8488659a768494c366a7587b",
+    "xml": "<hierarchy><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/hide_key_layout\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/publish_container\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_title_layout\" text=\"\" bounds=\"[0,68][720,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_left\" text=\"\" bounds=\"[0,68][83,156]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_top_back\" text=\"เพิ่มแคปชั่น\" bounds=\"[99,68][271,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_view\" text=\"\" bounds=\"[0,157][720,489]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_select_cover\" text=\"เลือกภาพปก\" bounds=\"[32,403][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_container\" text=\"\" bounds=\"[256,189][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption\" text=\"\" bounds=\"[256,189][720,383]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.EditText\" resource-id=\"com.shopee.th.dfpluginshopee16:id/et_caption\" text=\"ทดสอบความเข้ากันได้ #ShopeeVideoTH\" bounds=\"[256,189][720,383]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_text_bottom\" text=\"\" bounds=\"[256,403][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption_bottom\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_hashtag_container\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_symbol\" text=\"#\" bounds=\"[280,413][295,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_txt\" text=\"แฮชแท็ก\" bounds=\"[301,413][391,447]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_content_num\" text=\"149/150\" bounds=\"[632,413][720,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_overlay\" text=\"\" bounds=\"[0,489][720,1506]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/add_product_panel_view\" text=\"\" bounds=\"[0,489][720,587]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_title\" text=\"เพิ่มสินค้า\" bounds=\"[24,518][138,557]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_add_product_symbol\" text=\"\" bounds=\"[408,513][656,563]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_product_symbol\" text=\"\" bounds=\"[424,521][458,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_tip\" text=\"แตะเพื่อเพิ่มสินค้า\" bounds=\"[466,521][640,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_right_arrow\" text=\"\" bounds=\"[664,522][696,554]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_container\" text=\"\" bounds=\"[0,587][720,1380]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_allow_reuse\" text=\"\" bounds=\"[0,587][720,724]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_allow_reuse\" text=\"อนุญาตให้นำเนื้อหาไปใช้ซ้ำหรือเผยแพร่ต่อ\" bounds=\"[32,617][537,656]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_reuse_tips\" text=\"Duet, ตัดต่อ, สติกเกอร์, และคลิป\" bounds=\"[32,660][353,694]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/allow_reuse_toggle\" text=\"\" bounds=\"[596,629][688,681]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_device_toggle\" text=\"\" bounds=\"[0,724][720,836]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_device_toggle\" text=\"บันทึกลงในโทรศัพท์\" bounds=\"[32,754][268,793]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/save_device_toggle\" text=\"\" bounds=\"[596,754][688,806]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_label_panel\" text=\"\" bounds=\"[0,836][720,1089]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_ai_generated_text\" text=\"\" bounds=\"[32,866][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_title\" text=\"ครีเอเตอร์เพิ่มป้ายกำกับ AI ไปยังเนื้อหานี้\" bounds=\"[32,866][572,905]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_desc\" text=\"เปิดใช้งานตัวเลือกนี้หากวิดีโอของคุณมีเนื้อหาที่สร้างขึ้นหรือปรับปรุงด้วย AI เช่น ภาพ เสียง อวตาร หรือสคริปต์ โดยจะมีการแสดงป้ายกำกับ AI ให้ผู้ชมเห็นบนวิดีโอของคุณ เรียนรู้เพิ่มเติม\" bounds=\"[32,909][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_toggle\" text=\"\" bounds=\"[596,936][688,988]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_panel\" text=\"\" bounds=\"[0,1095][720,1191]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_share_panel\" text=\"แชร์อัตโนมัติไปยัง\" bounds=\"[32,1123][243,1162]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/share_panel_view\" text=\"\" bounds=\"[496,1113][688,1173]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_instagram\" text=\"\" bounds=\"[532,1113][592,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_facebook\" text=\"\" bounds=\"[628,1113][688,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_post\" text=\"\" bounds=\"[0,1374][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_drafts_box\" text=\"แบบร่าง\" bounds=\"[24,1390][114,1490]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_post\" text=\"โพสต์\" bounds=\"[138,1390][688,1483]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /></hierarchy>",
+    "pixels": [
+      {
+        "x": 612,
+        "y": 655,
+        "rgba": [
+          5,
+          119,
+          28,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 655,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 655,
+        "rgba": [
+          5,
+          119,
+          28,
+          255
+        ]
+      },
+      {
+        "x": 16,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 704,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 360,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 48,
+        "y": 773,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 252,
+        "y": 773,
+        "rgba": [
+          78,
+          78,
+          78,
+          255
+        ]
+      },
+      {
+        "x": 150,
+        "y": 773,
+        "rgba": [
+          95,
+          95,
+          95,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 780,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 780,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 780,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 962,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 962,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 962,
+        "rgba": [
+          134,
+          134,
+          134,
+          255
+        ]
+      },
+      {
+        "x": 562,
+        "y": 1135,
+        "rgba": [
+          143,
+          143,
+          143,
+          255
+        ]
+      },
+      {
+        "x": 554,
+        "y": 1131,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      },
+      {
+        "x": 558,
+        "y": 1139,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      },
+      {
+        "x": 550,
+        "y": 1143,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      },
+      {
+        "x": 562,
+        "y": 1147,
+        "rgba": [
+          121,
+          121,
+          121,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1135,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      },
+      {
+        "x": 650,
+        "y": 1131,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 654,
+        "y": 1139,
+        "rgba": [
+          138,
+          138,
+          138,
+          255
+        ]
+      },
+      {
+        "x": 646,
+        "y": 1143,
+        "rgba": [
+          153,
+          153,
+          153,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1147,
+        "rgba": [
+          113,
+          113,
+          113,
+          255
+        ]
+      }
+    ],
+    "width": 720,
+    "height": 1600,
+    "caption": "ทดสอบความเข้ากันได้ #ShopeeVideoTH"
+  },
+  {
+    "phone": "POCO",
+    "phase": "normal",
+    "version": "3.83.36",
+    "sourceXmlSha256": "5ebbab53392b5fd1b09a77a2fdb681e4787c6be3d32457fe1b09483d8303b1dd",
+    "sourcePngSha256": "8debc9347f67bd852e874f381231740a41d9c60eb9a7c74dd66ad64d94e1cf78",
+    "xml": "<hierarchy><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/hide_key_layout\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/publish_container\" text=\"\" bounds=\"[0,68][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_title_layout\" text=\"\" bounds=\"[0,68][720,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_left\" text=\"\" bounds=\"[0,68][83,156]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_top_back\" text=\"เพิ่มแคปชั่น\" bounds=\"[99,68][271,156]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_view\" text=\"\" bounds=\"[0,157][720,489]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_video_preview\" text=\"\" bounds=\"[32,189][232,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_select_cover\" text=\"เลือกภาพปก\" bounds=\"[32,403][232,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_container\" text=\"\" bounds=\"[256,189][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption\" text=\"\" bounds=\"[256,189][720,383]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.EditText\" resource-id=\"com.shopee.th.dfpluginshopee16:id/et_caption\" text=\"ทดสอบความเข้ากันได้ #ShopeeVideoTH\" bounds=\"[256,189][720,383]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_caption_text_bottom\" text=\"\" bounds=\"[256,403][720,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_caption_bottom\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_hashtag_container\" text=\"\" bounds=\"[256,403][415,457]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_symbol\" text=\"#\" bounds=\"[280,413][295,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_hashtag_txt\" text=\"แฮชแท็ก\" bounds=\"[301,413][391,447]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_content_num\" text=\"149/150\" bounds=\"[632,413][720,446]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/add_product_panel_view\" text=\"\" bounds=\"[0,489][720,587]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_title\" text=\"เพิ่มสินค้า\" bounds=\"[24,518][138,557]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_add_product_symbol\" text=\"\" bounds=\"[408,513][656,563]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_product_symbol\" text=\"\" bounds=\"[424,521][458,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_add_product_tip\" text=\"แตะเพื่อเพิ่มสินค้า\" bounds=\"[466,521][640,555]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_right_arrow\" text=\"\" bounds=\"[664,522][696,554]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_container\" text=\"\" bounds=\"[0,587][720,1380]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_allow_reuse\" text=\"\" bounds=\"[0,587][720,724]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_allow_reuse\" text=\"อนุญาตให้นำเนื้อหาไปใช้ซ้ำหรือเผยแพร่ต่อ\" bounds=\"[32,617][537,656]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_reuse_tips\" text=\"Duet, ตัดต่อ, สติกเกอร์, และคลิป\" bounds=\"[32,660][353,694]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/allow_reuse_toggle\" text=\"\" bounds=\"[596,629][688,681]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_device_toggle\" text=\"\" bounds=\"[0,724][720,836]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_device_toggle\" text=\"บันทึกลงในโทรศัพท์\" bounds=\"[32,754][268,793]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/save_device_toggle\" text=\"\" bounds=\"[596,754][688,806]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.FrameLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_label_panel\" text=\"\" bounds=\"[0,836][720,1089]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_ai_generated_text\" text=\"\" bounds=\"[32,866][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_title\" text=\"ครีเอเตอร์เพิ่มป้ายกำกับ AI ไปยังเนื้อหานี้\" bounds=\"[32,866][572,905]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_ai_generated_desc\" text=\"เปิดใช้งานตัวเลือกนี้หากวิดีโอของคุณมีเนื้อหาที่สร้างขึ้นหรือปรับปรุงด้วย AI เช่น ภาพ เสียง อวตาร หรือสคริปต์ โดยจะมีการแสดงป้ายกำกับ AI ให้ผู้ชมเห็นบนวิดีโอของคุณ เรียนรู้เพิ่มเติม\" bounds=\"[32,909][572,1059]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.view.View\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ai_generated_toggle\" text=\"\" bounds=\"[596,936][688,988]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.RelativeLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/rl_share_panel\" text=\"\" bounds=\"[0,1095][720,1191]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_share_panel\" text=\"แชร์อัตโนมัติไปยัง\" bounds=\"[32,1123][243,1162]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/share_panel_view\" text=\"\" bounds=\"[496,1113][688,1173]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_instagram\" text=\"\" bounds=\"[532,1113][592,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.ImageView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/iv_facebook\" text=\"\" bounds=\"[628,1113][688,1173]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.LinearLayout\" resource-id=\"com.shopee.th.dfpluginshopee16:id/ll_post\" text=\"\" bounds=\"[0,1374][720,1506]\" clickable=\"false\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/tv_drafts_box\" text=\"แบบร่าง\" bounds=\"[24,1390][114,1490]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /><node package=\"com.shopee.th\" class=\"android.widget.TextView\" resource-id=\"com.shopee.th.dfpluginshopee16:id/btn_post\" text=\"โพสต์\" bounds=\"[138,1390][688,1483]\" clickable=\"true\" displayed=\"true\" enabled=\"true\" /></hierarchy>",
+    "pixels": [
+      {
+        "x": 612,
+        "y": 655,
+        "rgba": [
+          9,
+          198,
+          47,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 655,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 655,
+        "rgba": [
+          9,
+          198,
+          47,
+          255
+        ]
+      },
+      {
+        "x": 16,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 704,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 360,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 48,
+        "y": 773,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 252,
+        "y": 773,
+        "rgba": [
+          130,
+          130,
+          130,
+          255
+        ]
+      },
+      {
+        "x": 150,
+        "y": 773,
+        "rgba": [
+          159,
+          159,
+          159,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 780,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 780,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 780,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 612,
+        "y": 962,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 672,
+        "y": 962,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 642,
+        "y": 962,
+        "rgba": [
+          224,
+          224,
+          224,
+          255
+        ]
+      },
+      {
+        "x": 562,
+        "y": 1135,
+        "rgba": [
+          239,
+          239,
+          239,
+          255
+        ]
+      },
+      {
+        "x": 554,
+        "y": 1131,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      },
+      {
+        "x": 558,
+        "y": 1139,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      },
+      {
+        "x": 550,
+        "y": 1143,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      },
+      {
+        "x": 562,
+        "y": 1147,
+        "rgba": [
+          201,
+          201,
+          201,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1135,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      },
+      {
+        "x": 650,
+        "y": 1131,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 654,
+        "y": 1139,
+        "rgba": [
+          230,
+          230,
+          230,
+          255
+        ]
+      },
+      {
+        "x": 646,
+        "y": 1143,
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      {
+        "x": 658,
+        "y": 1147,
+        "rgba": [
+          189,
+          189,
+          189,
+          255
+        ]
+      }
+    ],
+    "width": 720,
+    "height": 1600,
+    "caption": "ทดสอบความเข้ากันได้ #ShopeeVideoTH"
+  }
+]

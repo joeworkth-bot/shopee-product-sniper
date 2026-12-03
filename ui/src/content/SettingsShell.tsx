@@ -1,0 +1,17 @@
+import {useEffect,useRef,useState,type ReactNode} from 'react';
+import './settings.css';
+import {settingsCategories,settingsCategory,type SettingsCategory,type HelpTopic} from './settings-model';
+import {SettingsHelp} from './SettingsHelp';
+import {StudioButton} from './StudioPrimitives';
+import {PageSettingsStrip,WorkspaceDrawer} from '../components/WorkspaceChrome';
+import {confirmWorkspaceNavigation} from '../components/WorkspaceMotion';
+export function SettingsIcon({kind}:{kind:string}){const paths:Record<string,ReactNode>={overview:<><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></>,general:<><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></>,score:<><path d="M5 20V10m7 10V4m7 16v-7"/></>,connections:<><path d="m10 8 4-4a4 4 0 0 1 6 6l-4 4M14 16l-4 4a4 4 0 0 1-6-6l4-4m0 6 8-8"/></>,notifications:<><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Zm5 4h4"/></>,backup:<><path d="M3 7h18v14H3ZM6 3h12M8 13h8m-4-3v7"/></>,appearance:<><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></>,requests:<><path d="M14 3H5v18h14v-9M8 8h5m-5 4h4m-4 4h3"/><circle cx="18" cy="6" r="4"/><path d="M18 4v2l2 1"/></>};return <svg viewBox="0 0 24 24" aria-hidden="true" className="settings-icon">{paths[kind]??paths.connections}</svg>;}
+export function SettingsShell({panels,ready=true,busy=false,onCategoryChange}:{panels:Partial<Record<SettingsCategory,ReactNode>>;ready?:boolean;busy?:boolean;onCategoryChange?:(next:SettingsCategory,previous:SettingsCategory)=>void}){
+ const [category,setCategory]=useState(()=>settingsCategory(location.hash)),[help,setHelp]=useState<HelpTopic|null>(null);
+ const current=useRef(category),changed=useRef(onCategoryChange);changed.current=onCategoryChange;
+ function transition(next:SettingsCategory){const previous=current.current;current.current=next;if(next!==previous)changed.current?.(next,previous);setCategory(next);}
+ useEffect(()=>{const sync=()=>transition(settingsCategory(location.hash));window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);},[]);
+ function commit(id:SettingsCategory,notify=true){transition(id);location.hash='settings/'+id;if(notify)window.dispatchEvent(new CustomEvent('sniper-navigation-committed',{detail:{hash:location.hash}}));}
+ function select(id:SettingsCategory){if(location.hash==='#settings/'+id)return;if(!confirmWorkspaceNavigation())return;commit(id);}
+ return <div className="settings-workbench settings-compact"><section aria-label="ภาพรวมการตั้งค่า">{panels.overview}</section><PageSettingsStrip items={settingsCategories.filter(c=>c.id!=='overview').map(c=>({id:c.id,label:c.label,onClick:()=>select(c.id)}))}/>{category!=='overview'&&<WorkspaceDrawer busy={busy} title={settingsCategories.find(c=>c.id===category)!.label} onClose={()=>commit('overview',false)}><div className="settings-category-heading"><p>{({runtime:'ตรวจการเชื่อมต่อระบบบนเครื่องนี้ การเชื่อมต่อใช้เมื่อกด “เชื่อมต่อ”',notifications:'ปรับค่าแล้วกด “บันทึกการแจ้งเตือน” เพื่อใช้กับระบบ',backup:'เลือกคำสั่งสำรอง กู้คืน หรือดูรายการก่อนล้าง แต่ละคำสั่งทำงานแยกกัน',appearance:'การเปลี่ยนแปลงใช้ทันทีและจำไว้บนเบราว์เซอร์นี้ ไม่ต้องกดบันทึก'})[category]}</p><StudioButton onClick={()=>setHelp(category)}>วิธีใช้</StudioButton></div>{panels[category]??<p role="status">กำลังอ่านข้อมูลหมวดนี้…</p>}</WorkspaceDrawer>}{help&&<SettingsHelp topic={help} onClose={()=>setHelp(null)}/>}</div>;
+}

@@ -1,0 +1,18 @@
+import {createHash} from 'node:crypto';
+import type {ContentStore} from '../content/database.js';
+import {windowsNotice} from '../core/notifications.js';
+import {z} from 'zod';
+export {windowsNotice};
+export interface AndroidNotice {id:string;message:string;kind:'action'|'summary';at:string;acknowledged:boolean;windows?:'PENDING'|'SENT'|'FAILED'|null}
+const settingsSchema=z.object({enabled:z.boolean(),dailySummary:z.boolean()}).strict();
+export class AndroidNotifications {
+ private pending=new Set<Promise<void>>();private lastWindows=0;private closing=false;
+ constructor(readonly store:ContentStore,readonly send:(message:string)=>Promise<void>=windowsNotice){store.db.exec('CREATE TABLE IF NOT EXISTS android_notices(id TEXT PRIMARY KEY,json TEXT NOT NULL);');}
+ settings(){return this.store.cached<{revision:number;value:z.infer<typeof settingsSchema>}>('android-notification-settings')??{revision:1,value:{enabled:false,dailySummary:true}};}
+ setSettings(revision:number,value:unknown){if(revision!==this.settings().revision)throw Error('Notification settings revision conflict');const next={revision:revision+1,value:settingsSchema.parse(value)};this.store.cache('android-notification-settings',next);this.tick();return next;}
+ list():AndroidNotice[]{return (this.store.db.prepare("SELECT json FROM android_notices WHERE rowid IN (SELECT rowid FROM android_notices ORDER BY rowid DESC LIMIT 100) OR (json_extract(json,'$.kind')='action' AND json_extract(json,'$.acknowledged')=0) ORDER BY rowid DESC LIMIT 200").all() as {json:string}[]).map(r=>JSON.parse(r.json) as AndroidNotice);}
+ add(key:string,message:string,kind:AndroidNotice['kind']='action'){const id=createHash('sha256').update(key).digest('hex');if(this.store.db.prepare('SELECT 1 FROM android_notices WHERE id=?').get(id))return;const settings=this.settings().value;const inserted=this.store.db.prepare('INSERT OR IGNORE INTO android_notices VALUES(?,?)').run(id,JSON.stringify({id,message,kind,at:new Date().toISOString(),acknowledged:false,windows:settings.enabled&&(kind!=='summary'||settings.dailySummary)?'PENDING':null}));if(inserted.changes)this.tick();}
+ tick(){if(this.closing||this.pending.size||!this.settings().value.enabled||Date.now()-this.lastWindows<30000)return;const settings=this.settings().value,row=this.store.db.prepare("SELECT json FROM android_notices WHERE json_extract(json,'$.windows')='PENDING' AND (?=1 OR json_extract(json,'$.kind') IS NOT 'summary') ORDER BY rowid LIMIT 1").get(Number(settings.dailySummary)) as {json:string}|undefined;if(!row)return;const notice=JSON.parse(row.json) as AndroidNotice;this.lastWindows=Date.now();const update=(state:'SENT'|'FAILED')=>{const row=this.store.db.prepare('SELECT json FROM android_notices WHERE id=?').get(notice.id) as {json:string};this.store.db.prepare('UPDATE android_notices SET json=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.json),windows:state}),notice.id);};const work=this.send(notice.message).then(()=>{update('SENT');this.store.cache('android-notification-error',null);}).catch(()=>{update('FAILED');this.store.cache('android-notification-error','Windows แจ้งเตือนไม่สำเร็จ ดูสถานะใน Content Studio');}).finally(()=>this.pending.delete(work));this.pending.add(work);}
+ acknowledge(id:string){const row=this.store.db.prepare('SELECT json FROM android_notices WHERE id=?').get(id) as {json:string}|undefined;if(!row)throw Error('Notice missing');this.store.db.prepare('UPDATE android_notices SET json=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.json),acknowledged:true}),id);}
+ async stop(){this.closing=true;await Promise.allSettled([...this.pending]);}
+}

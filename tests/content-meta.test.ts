@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {contentFixture,fixtureCopy,fixturePng} from './content-fixtures.js';
+import {saveImage} from '../src/content/media.js';
+import {ContentCoordinator} from '../src/content/coordinator.js';
+import {rolloverDailyProduction} from '../src/content/daily-rollover.js';
+import {copyReviewHash,sha256,ctaKey} from '../src/content/copy-review.js';
+import {analysisKey,parseMetaJson,parsedAnalysis,buildMetaPlan,copyPrompt} from '../src/content/meta-planner.js';
+import {compilePlan,validateCompiled} from '../src/content/compiler.js';
+import {characterCount,socialText} from '../src/content/social.js';
+import type {MetaRunner,MetaCommand} from '../src/content/meta-runner.js';
+
+const analysis={spokenName:'รองเท้า',observations:[{id:'visual-1',text:'เห็นรองเท้า'}],titleLabels:[],unknowns:['ไม่ทราบวัสดุ'],conflicts:[]};
+const copy={primaryAngle:'design',hook:'product_first',segments:[{dialogue:[{text:'ดูรองเท้าคู่นี้',factIds:['visual-1'],delivery:'on_camera',intent:'hook'},{text:'ทรงเปิดหัวเท้า',factIds:['visual-1'],delivery:'on_camera',intent:'detail'},{text:'ดูแบบที่ชอบได้',factIds:[],delivery:'on_camera',intent:'cta'}],actions:['angle_foot']}],caption:'รองเท้าคู่นี้มีทรงเปิดให้เห็นรูปแบบชัดเจน ดูรายละเอียดของดีไซน์จากภาพสินค้าและมุมที่นำเสนอ แล้วเลือกแบบที่ตรงกับความชอบ',captionFactIds:['visual-1'],hashtags:['#ShopeeVideo','#รองเท้า','#แฟชั่น']};
+test('analysis without any confirmed visual observation cannot seed scripts or cache',()=>{assert.throws(()=>parsedAnalysis({...analysis,observations:[]}),/Meta/);});
+async function prepared(){const f=contentFixture(),b=f.service.createBatch('meta-fixture'),j=b.jobs[0]!,a=await saveImage(f.root,f.store,fixturePng,'product');delete j.promptTemplates;/* explicit legacy recovery fixture */j.product.productAssetId=a.id;f.service.saveJob(j);f.store.putSettings({...f.service.settings(),pythonPath:import.meta.filename});mkdirSync(join(f.root,'private'));writeFileSync(join(f.root,'private','meta-main.bin'),'synthetic credential, injected runner only');await f.service.prepare(b.id,[j.id],'prepare-meta');return {...f,b,j};}
+function textResult(c:MetaCommand,value:unknown){mkdirSync(c.output,{recursive:true});const path=join(c.output,'response.txt'),text=typeof value==='string'?value:JSON.stringify(value);writeFileSync(path,text);const cp={jobId:c.jobId,requestId:c.requestId,stage:c.stage,sendAttempted:true,completed:true,textPath:path,textSha256:sha256(text),prompt:c.prompt,conversationUrl:'https://www.meta.ai/prompt/fixture'};writeFileSync(join(c.output,c.stage+'-checkpoint.json'),JSON.stringify(cp));return {type:'text',checkpoint:cp};}
+test('strict Meta JSON accepts fences but refuses prose, duplicate visual IDs and oversized text',()=>{
+ assert.deepEqual(parseMetaJson('```json\n{"a":1}\n```'),{a:1});assert.throws(()=>parseMetaJson('Here is JSON {"a":1}'));assert.throws(()=>parseMetaJson('x'.repeat(65537)));assert.throws(()=>parsedAnalysis({...analysis,observations:[analysis.observations[0],analysis.observations[0]]}),/Duplicate/);
+});
+test('selected preparation is durable/idempotent; completed Meta copy still needs human approval',async()=>{
+ const f=await prepared();let calls=0;const runner:MetaRunner=async(c,event)=>{assert.equal(f.store.request(c.requestId)!.status,'SUBMITTING');calls++;const cp={jobId:c.jobId,requestId:c.requestId,stage:c.stage,sendAttempted:true,prompt:c.prompt};event({type:'submitting',checkpoint:cp});const result=textResult(c,c.stage==='analysis'?analysis:copy);event(result);return result;};
+ try{await f.service.prepare(f.b.id,[f.j.id],'prepare-meta');assert.equal(f.store.runs().length,1);assert.equal(f.service.getBatch(f.b.id).jobs.filter(j=>j.state==='PREPARING').length,1);await assert.rejects(f.service.prepare(f.b.id,[f.b.jobs[1]!.id],'prepare-meta'),/conflict/);
+ const c=new ContentCoordinator(f.service,runner);await c.tick();await c.tick();assert.equal(calls,2);const j=f.service.getJob(f.j.id);assert.equal(j.state,'DRAFT');assert.equal(j.plan.grounding!.provider,'meta');assert.equal(j.plan.grounding!.usage.costMicros,null);assert.ok(f.service.problems(j).some(p=>p.includes('ตรวจบท')));assert.equal(j.submissions,0);assert.equal(f.store.runs()[0]!.state,'COMPLETE');assert.ok(f.store.cached(analysisKey(j,j.analysis!.imageSha256)));assert.equal(f.service.getJob(f.b.jobs[1]!.id).state,'DRAFT');
+ }finally{f.close();}
+});
+test('production starts an approved subset without waiting for60, with exact membership idempotency',async()=>{
+ const f=contentFixture();try{const b=f.service.createBatch('selected-production'),j=await fixtureCopy(f,b.jobs[0]!);assert.equal(j.state,'READY');f.service.start(b.id,'produce-one',[j.id]);f.service.start(b.id,'produce-one',[j.id]);assert.equal(f.store.runs().length,1);assert.equal(f.service.getBatch(b.id).jobs.filter(j=>j.state==='QUEUED').length,1);assert.throws(()=>f.service.start(b.id,'produce-one',[b.jobs[1]!.id]),/conflict/);assert.throws(()=>f.service.start(b.id,'another',[b.jobs[1]!.id]),/approve/);}finally{f.close();}
+});
+test('copy edits invalidate review; pending request forbids edit, approval, prepare and revision',async()=>{
+ const f=contentFixture();try{const b=f.service.createBatch('copy-gates'),j=await fixtureCopy(f,b.jobs[0]!);const hash=copyReviewHash(j.plan),semantic=structuredClone(j.plan.creative!.semantic);semantic.visualDirection='พื้นหลังเรียบ';f.service.editCreative(j.id,semantic);assert.throws(()=>f.service.approveCopy(j.id,hash,{image:true,claims:true,config:true}),/เปลี่ยน/);
+ const latest=f.service.getJob(j.id);latest.operationId='uncertain';latest.stage='copy';latest.state='BLOCKED';f.service.saveJob(latest);f.store.putRequest({id:'uncertain',jobId:j.id,stage:'copy',status:'WAITING',attempt:1,promptHash:'x',checkpoint:null,createdAt:'now',updatedAt:'now'});
+ assert.throws(()=>f.service.editCreative(j.id,semantic),/Submitted/);assert.throws(()=>f.service.approveCopy(j.id,copyReviewHash(latest.plan),{image:true,claims:true,config:true}),/unavailable/);await assert.rejects(f.service.prepare(b.id,[j.id],'reprepare'),/unresolved/);await assert.rejects(f.service.newRevision(j.id),/Resolve/);assert.throws(()=>new ContentCoordinator(f.service).resume(j.id),/Unknown submission/);
+ }finally{f.close();}
+});
+test('completed-invalid JSON receives at most one corrective send; an unknown result receives none',async()=>{
+ const f=await prepared();let calls=0;const runner:MetaRunner=async(c,event)=>{calls++;const result=textResult(c,'invalid completed JSON');event(result);return result;};try{const c=new ContentCoordinator(f.service,runner);await c.tick();await c.tick();await c.tick();assert.equal(calls,2);assert.equal(f.service.getJob(f.j.id).state,'DRAFT');assert.equal(f.service.getJob(f.j.id).corrections!.analysis,1);assert.deepEqual(f.store.requests().map(r=>r.status),['INVALID','INVALID']);}finally{f.close();}
+ const u=await prepared();calls=0;try{const c=new ContentCoordinator(u.service,async()=>{calls++;return {type:'waiting'};});await c.tick();await c.tick();assert.equal(calls,1);const j=u.service.getJob(u.j.id);assert.equal(j.state,'WAITING');assert.throws(()=>c.resume(j.id),/Unknown submission/);assert.equal(u.store.requests()[0]!.status,'WAITING');}finally{u.close();}
+});
+test('lost worker stdout or launch exception keeps uncertainty; missing checkpoint cannot generate again',async()=>{
+ const f=await prepared();let calls=0;try{const c=new ContentCoordinator(f.service,async()=>{calls++;throw Error('worker exited');});await c.tick();const j=f.service.getJob(f.j.id);assert.equal(j.state,'BLOCKED');assert.equal(f.store.requests()[0]!.status,'WAITING');f.service.recoverInterrupted();assert.throws(()=>c.resume(j.id),/Unknown submission/);await c.tick();assert.equal(calls,1);}finally{f.close();}
+});
+test('generic blocked is uncertain; only proven pre-send blocking permits a fresh attempt',async()=>{
+ for(const proven of [false,true]){const f=await prepared();let calls=0;try{const c=new ContentCoordinator(f.service,async()=>{calls++;return {type:'blocked',beforeSubmission:proven};});await c.tick();assert.equal(f.store.requests()[0]!.status,proven?'BLOCKED':'WAITING');if(proven){c.resume(f.j.id);await c.tick();assert.equal(calls,2);}else{assert.throws(()=>c.resume(f.j.id),/Unknown submission/);await c.tick();assert.equal(calls,1);}}finally{f.close();}}
+});
+test('explicit revision retires a proven pre-send blocked job so it cannot fence the replacement',async()=>{
+ const f=await prepared();try{const c=new ContentCoordinator(f.service,async()=>({type:'blocked',beforeSubmission:true}));await c.tick();const next=await f.service.newRevision(f.j.id);assert.equal(f.service.getJob(f.j.id).state,'CANCELLED');assert.equal(next.state,'DRAFT');f.service.refreshRuns();assert.equal(f.store.run('prepare-meta')!.state,'COMPLETE');await f.service.prepare(f.b.id,[next.id],'replacement-prepare');let called=0;const replacement=new ContentCoordinator(f.service,async(command,event)=>{called++;const result=textResult(command,analysis);event(result);return result;});await replacement.tick();assert.equal(called,1);assert.equal(f.service.getJob(next.id).stage,'copy');}finally{f.close();}
+});
+test('storage failure recovers the same valid receipt locally, without a corrective send',async()=>{
+ const f=await prepared();let calls=0;const runner:MetaRunner=async(c,event)=>{calls++;const result=textResult(c,analysis);event(result);return result;};const original=f.store.cache.bind(f.store);try{assert(rolloverDailyProduction(f.service));f.store.cache=()=>{throw Error('disk failure');};const c=new ContentCoordinator(f.service,runner);await c.tick();assert.equal(calls,1);assert.equal(f.service.getJob(f.j.id).corrections?.analysis,undefined);f.store.cache=original;c.resume(f.j.id);await c.tick();assert.equal(calls,1);assert.equal(f.service.getJob(f.j.id).stage,'copy');}finally{f.close();}
+});
+test('foreign or incomplete local receipt cannot enter analysis or cause a resend',async()=>{
+ for(const fault of ['foreign','incomplete']){const f=await prepared();let calls=0;try{const c=new ContentCoordinator(f.service,async(command,event)=>{calls++;const result=textResult(command,analysis);if(fault==='foreign')result.checkpoint.requestId='another';else result.checkpoint.completed=false;writeFileSync(join(command.output,command.stage+'-checkpoint.json'),JSON.stringify(result.checkpoint));event(result);return result;});await c.tick();assert.equal(calls,1);assert.equal(f.service.getJob(f.j.id).state,'BLOCKED');assert.equal(f.service.getJob(f.j.id).analysis,undefined);assert.equal(f.service.getJob(f.j.id).corrections?.analysis,undefined);await c.tick();assert.equal(calls,1);}finally{f.close();}}
+});
+test('one account worker executes once during concurrent ticks and ignores old/preparing run ownership',async()=>{
+ const f=await prepared();let calls=0;try{const c=new ContentCoordinator(f.service,async(c,event)=>{calls++;await new Promise(r=>setTimeout(r,15));const result=textResult(c,analysis);event(result);return result;});f.service.preparing.add(f.b.id);await c.tick();assert.equal(calls,0);f.service.preparing.clear();await Promise.all([c.tick(),c.tick()]);assert.equal(calls,1);const j=f.service.getJob(f.j.id);j.runId='other-run';f.service.saveJob(j);await c.tick();assert.equal(calls,1);}finally{f.close();}
+});
+test('new copy policy requires grounded detail, opening order, distinct parts and near150caption without silently dropping tags',async()=>{
+ const f=await prepared();try{
+  const j=f.service.getJob(f.j.id);j.analysis={data:analysis,requestId:'analysis',imageSha256:f.store.asset(j.product.productAssetId!)!.sha256};
+  const p=buildMetaPlan(copy,j,'copy');assert.equal(p.grounding!.copyPolicy,'shopee-video-v1');assert.equal(characterCount(p.caption),149);assert.equal(p.creative!.semantic.segments[0]!.dialogue.length,3);assert.deepEqual(p.creative!.social.hashtags,copy.hashtags);assert.doesNotThrow(()=>validateCompiled(p,j.product,j.channel));
+  const unicode=structuredClone(copy),prefix='รองเท้า ';unicode.caption=prefix+'😀'.repeat(149-characterCount(socialText(prefix+'e\u0301',copy.hashtags)))+'e\u0301';assert.ok(unicode.caption.length>150);assert.equal(characterCount(buildMetaPlan(unicode,j,'unicode').caption),149);
+  for(const change of [(c:typeof copy)=>{c.segments[0]!.dialogue.splice(1,1);},(c:typeof copy)=>{c.segments[0]!.dialogue[1]!.factIds=[];},(c:typeof copy)=>{c.segments[0]!.dialogue.reverse();},(c:typeof copy)=>{c.segments[0]!.dialogue[1]!.text=c.segments[0]!.dialogue[0]!.text;},(c:typeof copy)=>{c.caption='ดูรองเท้า';},(c:typeof copy)=>{c.caption+=' เพิ่มข้อความ';},(c:typeof copy)=>{c.hashtags.pop();},(c:typeof copy)=>{c.hashtags[2]=c.hashtags[1]!;},(c:typeof copy)=>{c.hashtags[2]='#ไวรัล';}]){const c=structuredClone(copy);change(c);assert.throws(()=>buildMetaPlan(c,j,'invalid'),/detail|hook|cta|different|social/);}
+  const prompt=copyPrompt(j);assert.match(prompt,/Never omit detail/);assert.match(prompt,/140-150/);assert.match(prompt,/intent\":\"detail/);
+  const legacy=await fixtureCopy(f,structuredClone(j),false);assert.equal(legacy.plan.grounding!.copyPolicy,undefined);assert.doesNotThrow(()=>validateCompiled(legacy.plan,legacy.product,legacy.channel));
+  const silent={...j.channel,creative:{...p.creative!.config,voice:'none' as const}},muted=structuredClone(p.creative!.semantic);muted.creative=silent.creative;muted.segments[0]!.dialogue=[];assert.doesNotThrow(()=>compilePlan(muted,j.product,silent,'meta',p.creative!.metadata,{...p.grounding!,binding:{...p.grounding!.binding,channelJson:JSON.stringify(silent)}}));
+  const noCta={...j.channel,creative:{...p.creative!.config,cta:'none' as const}},withoutCta=structuredClone(p.creative!.semantic);withoutCta.creative=noCta.creative;withoutCta.segments[0]!.dialogue.pop();assert.doesNotThrow(()=>compilePlan(withoutCta,j.product,noCta,'meta',p.creative!.metadata,{...p.grounding!,binding:{...p.grounding!.binding,channelJson:JSON.stringify(noCta)}}));
+ }finally{f.close();}
+});
+test('same polite CTA is rejected at receipt, approval and start; one correction can rewrite the invalid wording',async()=>{
+ assert.equal(ctaKey('ลองดูได้นะ'),ctaKey(' ลองดูได้นะคะ! '));assert.equal(ctaKey('ลองดูได้นะ'),ctaKey('ลองดูได้ครับผม'));assert.notEqual(ctaKey('ดูแบบที่ชอบได้'),ctaKey('เช็กมุมอื่นได้'));
+ const f=await prepared();let copyCalls=0;try{
+  const peer=await fixtureCopy(f,f.b.jobs[1]!,false),peerCopy=structuredClone(copy);peerCopy.segments[0]!.dialogue[2]!.text='ลองดูได้นะ';peer.plan=buildMetaPlan(peerCopy,peer,'peer-copy');f.service.saveJob(peer);
+  const invalid=structuredClone(copy);invalid.segments[0]!.dialogue[0]!.text='ดูทรงคู่นี้';invalid.segments[0]!.dialogue[2]!.text='ลองดูได้นะคะ';invalid.caption=invalid.caption.replace('รองเท้าคู่นี้','รองเท้าทรงนี้');
+  const coordinator=new ContentCoordinator(f.service,async(command,event)=>{let value:unknown=analysis;if(command.stage==='copy'){copyCalls++;value=structuredClone(invalid);if(copyCalls===2){assert.match(command.prompt,/Preserve source facts, not invalid wording/);(value as typeof copy).segments[0]!.dialogue[2]!.text='เช็กมุมอื่นได้';}}const result=textResult(command,value);event(result);return result;});
+  await coordinator.tick();const j=f.service.getJob(f.j.id),duplicate=buildMetaPlan(invalid,j,'duplicate');j.plan=duplicate;j.state='DRAFT';f.service.saveJob(j);assert.throws(()=>f.service.approveCopy(j.id,copyReviewHash(duplicate),{image:true,claims:true,config:true}),/CTA ซ้ำ/);assert.equal(f.service.getJob(j.id).plan.grounding!.review.state,'pending');j.state='PREPARING';f.service.saveJob(j);
+  await coordinator.tick();assert.equal(f.store.requests().filter(r=>r.stage==='copy')[0]!.status,'INVALID');await coordinator.tick();assert.equal(copyCalls,2);const revised=f.service.getJob(j.id);assert.equal(revised.state,'DRAFT');assert.equal(revised.plan.grounding!.review.state,'pending');assert.equal(revised.creativeDraft,undefined);assert.ok(!f.service.copyConflicts(revised).length);
+  const forged=f.service.getJob(j.id);forged.plan=duplicate;forged.plan.grounding!.review={state:'approved',hash:copyReviewHash(duplicate),at:'fixture'};forged.state='READY';forged.planLocked=true;f.service.saveJob(forged);assert.throws(()=>f.service.start(f.b.id,'duplicate-start',[j.id]),/approve/);assert.equal(forged.submissions,0);
+ }finally{f.close();}
+});
+test('proven pre-send blocked corrective recovery freezes the reserved prompt despite cleared errors',async()=>{
+ const f=await prepared();let calls=0,requestId='',prompt='';try{
+  const c=new ContentCoordinator(f.service,async(command,event)=>{calls++;if(calls===1){const result=textResult(command,'invalid JSON');event(result);return result;}if(calls===2){requestId=command.requestId;prompt=command.prompt;assert.match(prompt,/prior response completed/);return {type:'blocked',beforeSubmission:true};}assert.equal(command.requestId,requestId);assert.equal(command.prompt,prompt);assert.equal(command.operation,'generate');const result=textResult(command,analysis);event(result);return result;});
+  await c.tick();await c.tick();const blocked=f.service.getJob(f.j.id);assert.equal(blocked.corrections!.analysis,1);assert.equal(blocked.checkpoint!.prompt,prompt);assert.equal(f.store.request(requestId)!.promptHash,sha256(prompt));c.resume(blocked.id);await c.tick();assert.equal(calls,3);assert.equal(f.store.requests().filter(r=>r.stage==='analysis').length,2);assert.equal(f.store.request(requestId)!.status,'COMPLETED');assert.equal(f.service.getJob(f.j.id).stage,'copy');
+ }finally{f.close();}
+});

@@ -1,0 +1,36 @@
+.sniper-workspace .phone-readiness-strip{background:#11161d;border:1px solid #2b3945;border-radius:8px;margin-bottom:18px;color:#e8edf2;font-size:13px}
+.sniper-workspace .phone-readiness-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px}
+.sniper-workspace .phone-readiness-summary{display:flex;align-items:center;gap:8px;color:#a7b3c2;font-size:12px;flex-shrink:0}
+.sniper-workspace .phone-readiness-summary>svg{color:#35e7ff}
+.sniper-workspace .phone-readiness-phones{display:flex;flex:1;gap:8px;flex-wrap:wrap;min-width:0}
+.sniper-workspace button.phone-readiness-chip{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#18222b;border:1px solid #2b3945;border-radius:6px;padding:7px 10px;min-height:42px;color:#e8edf2;font:inherit;max-width:100%;text-align:left}
+.sniper-workspace button.phone-readiness-chip:hover,.sniper-workspace button.phone-readiness-chip.selected{border-color:#64748b}
+.sniper-workspace .phone-readiness-chip strong{font-size:13px;font-weight:500;max-width:250px;overflow-wrap:anywhere}
+.sniper-workspace .phone-readiness-chip>svg{width:14px;height:14px;color:#a7b3c2}
+.sniper-workspace .phone-readiness-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 6px;border-radius:4px;background:#11161d;white-space:nowrap}
+.sniper-workspace .phone-readiness-label svg{width:14px;height:14px}
+.sniper-workspace .phone-readiness-label i{width:5px;height:5px;background:currentColor;border-radius:50%}
+.sniper-workspace .phone-readiness-strip .cyan{color:#35e7ff}.sniper-workspace .phone-readiness-strip .green{color:#64d79a}.sniper-workspace .phone-readiness-strip .amber{color:#f5bd4f}.sniper-workspace .phone-readiness-strip .red{color:#ff6b75}.sniper-workspace .phone-readiness-strip .neutral{color:#a7b3c2}
+.sniper-workspace button.phone-readiness-refresh{min-height:38px;background:transparent;border:1px solid #2b3945;color:#a7b3c2;padding:7px 10px;font-size:12px;white-space:nowrap;border-radius:6px}
+.sniper-workspace button.phone-readiness-refresh:disabled{opacity:.6}
+.sniper-workspace .phone-readiness-detail{border-top:1px solid #2b3945;padding:16px 18px}
+.sniper-workspace .phone-readiness-detail[hidden]{display:none}
+.sniper-workspace .phone-readiness-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sniper-workspace .phone-readiness-detail h2{font-size:16px;font-weight:500;margin:0;overflow-wrap:anywhere}
+.sniper-workspace .phone-readiness-detail-heading button{background:transparent;color:#a7b3c2;border:1px solid #2b3945;border-radius:6px;min-height:38px;min-width:38px;padding:7px}
+.sniper-workspace .phone-readiness-reason{font-size:13px;margin:8px 0 14px}
+.sniper-workspace .phone-readiness-detail dl{margin:0;max-width:760px}
+.sniper-workspace .phone-readiness-detail dl>div{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;border-top:1px solid #2b3945;padding:9px 0}
+.sniper-workspace .phone-readiness-detail dt{color:#a7b3c2;flex-shrink:0;font-size:12px}
+.sniper-workspace .phone-readiness-detail dd{margin:0;text-align:right;font-size:13px;overflow-wrap:anywhere;min-width:0}
+.sniper-workspace .phone-readiness-detail dd small{display:block;color:#a7b3c2;font-size:12px;margin-top:3px}
+.sniper-workspace .phone-readiness-next{display:flex;align-items:center;gap:8px;background:#18222b;padding:10px 12px;border-radius:6px;margin:12px 0 8px;font-size:13px}
+.sniper-workspace .phone-readiness-next svg{flex-shrink:0;color:#35e7ff}
+.sniper-workspace .phone-readiness-scope{font-size:12px;color:#a7b3c2;margin:8px 0 12px}
+.sniper-workspace .phone-readiness-links{display:flex;gap:18px;flex-wrap:wrap}.sniper-workspace .phone-readiness-links a{color:#35e7ff;font-size:12px;min-height:32px;display:inline-flex;align-items:center}
+.sniper-workspace .workspace-phone-header{position:relative}.workspace-phone-header>.workspace-breadcrumb{display:none}.workspace-phone-header>.phone-readiness-strip{flex:1;min-width:0;margin:0;border:0;background:transparent}.workspace-phone-header .phone-readiness-row{padding:0}.workspace-phone-header .phone-readiness-strip:has(.phone-readiness-chip) .phone-readiness-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.workspace-phone-header .phone-readiness-detail{position:absolute;z-index:80;top:calc(100% + 8px);right:28px;width:min(760px,calc(100% - 56px));max-height:70vh;overflow:auto;background:#11161d;border:1px solid #2b3945;border-radius:8px;box-shadow:0 16px 40px #0008}.workspace-phone-header .phone-readiness-phones{flex:1}.workspace-phone-header .phone-readiness-chip strong{max-width:150px}.workspace-phone-header .phone-readiness-detail small{color:#a7b3c2}
+@media(min-width:701px) and (max-width:1150px){.sniper-workspace .workspace-phone-header{height:auto;min-height:60px;padding-block:10px;flex-wrap:wrap}.workspace-phone-header>.phone-readiness-strip{flex-basis:100%}.workspace-phone-header>div:last-child{display:none}}
+@media(max-width:700px){.sniper-workspace .workspace-phone-header{height:auto;min-height:50px;flex-wrap:wrap;padding:10px 12px;gap:10px}.workspace-phone-header>.workspace-breadcrumb{display:flex}.workspace-phone-header>.phone-readiness-strip{order:3;flex-basis:100%;border:1px solid #2b3945;background:#11161d}.workspace-phone-header .phone-readiness-row{padding:12px}.workspace-phone-header .phone-readiness-strip:has(.phone-readiness-chip) .phone-readiness-summary{position:static;width:100%;height:auto;overflow:visible;clip-path:none;white-space:normal}.workspace-phone-header .phone-readiness-chip strong{max-width:100%}.workspace-phone-header .phone-readiness-detail{position:static;width:auto;max-height:none;border:0;border-top:1px solid #2b3945;border-radius:0;box-shadow:none}}
+@media(max-width:700px){.sniper-workspace .phone-readiness-row{padding:12px}.sniper-workspace .phone-readiness-summary{width:100%;flex-shrink:1;overflow-wrap:anywhere}.sniper-workspace .phone-readiness-phones{width:100%;flex-basis:100%}.sniper-workspace button.phone-readiness-chip{width:100%;min-height:44px}.sniper-workspace .phone-readiness-chip strong{max-width:100%;width:100%}.sniper-workspace button.phone-readiness-refresh{min-height:44px;width:100%}.sniper-workspace .phone-readiness-detail{padding:14px}.sniper-workspace .phone-readiness-detail dl>div{gap:12px;flex-wrap:wrap}.sniper-workspace .phone-readiness-detail dd{text-align:left}.sniper-workspace .phone-readiness-detail-heading button{min-width:44px;min-height:44px}.sniper-workspace .phone-readiness-next{align-items:flex-start}.sniper-workspace .phone-readiness-links a{min-height:44px}}
+
+.sniper-workspace .workspace-topbar:not(:has(.phone-readiness-strip))>.workspace-breadcrumb{display:flex}

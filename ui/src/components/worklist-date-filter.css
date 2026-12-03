@@ -1,0 +1,26 @@
+.worklist-date{position:relative;min-width:0;display:grid;gap:6px;color:#a7b3c2;font-size:13px}
+.worklist-date-label{line-height:1.4}
+.worklist-date .worklist-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid #465665;border-radius:6px;background:#0b1118;color:#e8edf2;text-align:left;font:inherit;cursor:pointer}
+.worklist-date-trigger span{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.worklist-date-trigger svg{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.worklist-date .worklist-calendar{position:absolute;right:0;top:calc(100% + 8px);box-sizing:border-box;width:340px;max-width:calc(100vw - 48px);padding:14px;border:1px solid #465665;border-radius:10px;background:#111a22;color:#e8edf2;box-shadow:0 12px 32px #0008;z-index:20}
+.worklist-calendar-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.worklist-date .worklist-calendar-inputs label{display:grid;gap:6px;font-size:12px}
+.worklist-date .worklist-calendar-inputs input{box-sizing:border-box;width:100%;min-width:0;min-height:40px;font-size:13px;color-scheme:dark}
+.worklist-calendar-month{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.worklist-date .worklist-calendar button{border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:36px;border-radius:5px;padding:5px 8px}
+.worklist-calendar-month button{min-width:36px;font-size:22px!important}
+.worklist-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.worklist-calendar-grid>span{padding:5px 0;color:#a7b3c2}
+.worklist-date .worklist-calendar-grid button[data-in-range=true]{background:#253c23;color:#d8f8b9}
+.worklist-date .worklist-calendar-grid button[aria-pressed=true]{background:#b7ff3c;color:#102000;font-weight:700}
+.worklist-date .worklist-calendar-grid button[aria-current=date]{border-color:#8ea96a}
+.worklist-date .worklist-calendar button:hover{border-color:#b7ff3c}
+.worklist-calendar p{font-size:12px;line-height:1.5;color:#a7b3c2;margin:12px 0}
+.worklist-calendar-actions{display:flex;gap:6px;justify-content:flex-end;border-top:1px solid #2b3945;padding-top:10px}
+.worklist-date .worklist-calendar-actions .is-primary{background:#b7ff3c;color:#102000}
+.worklist-date button:focus-visible,.worklist-date input:focus-visible{outline:2px solid #b7ff3c;outline-offset:2px}
+.worklist-date button:disabled{opacity:.5;cursor:default}
+.production-worklist:has(.worklist-calendar){overflow:visible}
+@media(min-width:1280px){.production-filterbar>.worklist-date{gap:3px;font-size:12px}.production-filterbar .worklist-date-trigger{min-height:34px;padding:5px 8px}}
+@media(max-width:700px){.production-filterbar>.worklist-date{grid-column:1/-1}.worklist-date .worklist-calendar{left:0;right:auto}.worklist-date .worklist-calendar button,.worklist-date .worklist-date-trigger,.worklist-date .worklist-calendar-inputs input{min-height:44px}}

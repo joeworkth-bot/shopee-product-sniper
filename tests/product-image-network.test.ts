@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fetchProductImage} from '../src/content/media.js';
+import {fixturePng} from './content-fixtures.js';
+const url='https://down-th.img.susercontent.com/file/known-image@resize_w320_nl.webp';
+test('product-image GET retries a single transient connection loss and returns validated original bytes',async()=>{const original=globalThis.fetch;let calls=0;try{globalThis.fetch=async(input)=>{assert.equal(String(input),'https://down-th.img.susercontent.com/file/known-image');if(++calls===1)throw new TypeError('fetch failed',{cause:{code:'ECONNRESET'}});return new Response(new Uint8Array(fixturePng));};assert.deepEqual(await fetchProductImage(url,true),fixturePng);assert.equal(calls,2);}finally{globalThis.fetch=original;}});
+test('product-image connection retry budget is not replenished after its second failure',async()=>{const original=globalThis.fetch;let calls=0;try{globalThis.fetch=async()=>{calls++;throw new TypeError('fetch failed',{cause:{code:'EAI_AGAIN'}});};await assert.rejects(()=>fetchProductImage(url,true),/fetch failed/);assert.equal(calls,2);}finally{globalThis.fetch=original;}});
+test('product-image retry does not repeat rejected HTTP responses, invalid bytes or unrelated failures',async()=>{const original=globalThis.fetch;try{for(const scenario of ['status','invalid','permission']){let calls=0;globalThis.fetch=async()=>{calls++;if(scenario==='permission')throw new Error('permission denied');return scenario==='status'?new Response('forbidden',{status:403}):new Response('invalid-image');};await assert.rejects(()=>fetchProductImage(url,true));assert.equal(calls,1);}}finally{globalThis.fetch=original;}});
+
+test('product-image GET does not retry without an attested presenter identity',async()=>{const original=globalThis.fetch;let calls=0;try{globalThis.fetch=async()=>{calls++;throw new TypeError('fetch failed',{cause:{code:'ECONNRESET'}});};await assert.rejects(()=>fetchProductImage(url),/fetch failed/);assert.equal(calls,1);}finally{globalThis.fetch=original;}});

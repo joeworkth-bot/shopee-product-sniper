@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+import {contentFixture,fixturePng} from './content-fixtures.js';
+import {saveImage,registerVideo} from '../src/content/media.js';
+import {sha256} from '../src/content/copy-review.js';
+import {startDaily} from '../src/content/daily.js';
+import {AndroidQueue} from '../src/android/queue.js';
+import {UploadRecovery} from '../src/android/recovery.js';
+import type {QueueItem} from '../src/android/contracts.js';
+import {setChannelControl} from '../src/content/lifecycle.js';
+import {ContentCoordinator} from '../src/content/coordinator.js';
+import {ProductionDrain} from '../src/content/production-drain.js';
+import {ProductionRecovery} from '../src/content/production-recovery.js';
+import {createMetaBrokerRunner,type MetaBrokerTransport} from '../src/content/meta-broker.js';
+import type {MetaCommand} from '../src/content/meta-runner.js';
+import {createApiServer} from '../src/api/server.js';
+
+async function operatorOff(f:Awaited<ReturnType<typeof fixture>>){const token='drain-off-control-fixture-'.repeat(3),api=createApiServer({db:f.db,repos:f.repos,workspace:{store:f.store,service:f.service},token,allowedOrigins:['http://127.0.0.1:5173'],commands:{scan:()=>'',pause:()=>'',resume:()=>''}});try{await api.ready();const revision=Number(f.repos.settings.get('workspace:controls')!.value.revision),response=await api.inject({method:'PATCH',url:'/api/v1/runtime-controls',headers:{authorization:'Bearer '+token},payload:{stage:'production',enabled:false,revision,actionId:'drain-operator-off'}});assert.equal(response.statusCode,200,response.body);}finally{await api.close();}}
+
+async function fixture(){const f=contentFixture(),q=new AndroidQueue(f.store),presenter=await saveImage(f.root,f.store,fixturePng,'presenter'),product=await saveImage(f.root,f.store,fixturePng,'product');q.putDevice(0,{serial:'PHONE1',name:'fixture',systemPort:8260,paused:false});for(const [i,c]of f.store.channels().entries()){const next={...c,revision:c.revision+1,presenterAssetId:presenter.id,deviceId:'PHONE1',publishingAccountId:'fixture-'+i};f.store.putChannel(next);q.putBinding(0,{channelId:c.id,channelRevision:next.revision,serial:'PHONE1',accountId:next.publishingAccountId,order:i+1,enabled:true,paused:false});setChannelControl(f.store,c.id,0,'ACTIVE');}const p=q.policy();q.setPolicy(p.revision,{...p.value,enabled:true,productionEnabled:true,publishingEnabled:false});f.repos.settings.set({key:'workspace:controls',value:{revision:5,state:'applied',desired:{scan:true,production:true,upload:false}}});const batch=startDaily(f.service,'drain-coordinator',new Date().toISOString(),['1:1','1:2']);for(const j of batch.jobs){j.product.productAssetId=product.id;f.service.saveJob(j);}f.store.putSettings({...f.service.settings(),pythonPath:import.meta.filename});mkdirSync(join(f.root,'private'));writeFileSync(join(f.root,'private','meta-main.bin'),'synthetic fixture only');return {...f,q,batch};}
+const checkpoint=(c:MetaCommand)=>({jobId:c.jobId,requestId:c.requestId,stage:c.stage,prompt:c.prompt,references:c.references,sendAttempted:true,identityBound:true,conversationUrl:c.conversationUrl??'https://www.meta.ai/prompt/'+c.requestId});
+function stopUpload(f:Awaited<ReturnType<typeof fixture>>){const r=new UploadRecovery(f.store);r.setPolicy(1,{enabled:true,maxRetries:1,consecutiveProductFailureLimit:3});for(let i=0;i<3;i++){const item={packageId:'failed-'+i,shopId:'1',itemId:String(20+i),serial:'PHONE1',state:'IN_PROGRESS',attemptId:null} as QueueItem;r.reserveRetry(item,'ETIMEDOUT');r.exhausted(item,'ETIMEDOUT');}const d=f.q.devices()[0]!;f.q.putDevice(d.revision,{...d.value,paused:true});}
+
+test('third upload failure pauses only its phone and never creates a global production drain',async()=>{const f=await fixture();try{stopUpload(f);assert.equal(new UploadRecovery(f.store).productionHeld(),false);assert.equal(new ProductionDrain(f.store,f.repos).state(),null);assert.equal(f.q.devices()[0]!.value.paused,true);assert.equal((f.repos.settings.get('workspace:controls')!.value as {desired:{production:boolean}}).desired.production,true);}finally{f.close();}});
+
+test('phone hold discovered during preparation prevents a new send for that phone without creating a global drain',async()=>{const f=await fixture(),priorFetch=globalThis.fetch,calls:MetaCommand[]=[];const transport:MetaBrokerTransport={async run(c){calls.push(c);return {type:'waiting',checkpoint:checkpoint(c)};},async close(){}};const coordinator=new ContentCoordinator(f.service,createMetaBrokerRunner({transport}));try{const j=f.service.getJob(f.batch.jobs[0]!.id);j.product.productAssetId=null;j.product.imageUrl='https://down-th.img.susercontent.com/file/drain-preparation';f.db.prepare('UPDATE observations SET image_url=? WHERE observation_id=?').run(j.product.imageUrl,'r-'+j.product.itemId);f.service.saveJob(j);globalThis.fetch=async()=>{stopUpload(f);return new Response(new Uint8Array(fixturePng),{headers:{'content-type':'image/png'}});};await coordinator.tick();assert.equal(calls.length,0);assert.equal(f.service.getJob(j.id).submissions,0);assert.equal(new ProductionDrain(f.store,f.repos).state(),null);}finally{globalThis.fetch=priorFetch;await coordinator.stop();f.close();}});
+
+for(const kind of ['production','overlap','operator'] as const)test(kind+' stop finishes original video and caption into READY without another video or admission',async()=>{const f=await fixture(),calls:MetaCommand[]=[];if(kind==='production'||kind==='overlap'){const r=new ProductionRecovery(f.store,f.repos);r.setPolicy(1,{maxRetries:0,failureLimit:1},'earlier-policy');r.admit(f.service.getJob(f.batch.jobs[1]!.id));r.setPolicy(2,{maxRetries:1,failureLimit:3},'current-policy');}const transport:MetaBrokerTransport={async run(c,emit){calls.push(c);const cp=checkpoint(c);await emit({type:'submitting',checkpoint:cp});const file=join(c.output,c.stage==='ugc'?'video.mp4':'caption.txt');mkdirSync(c.output,{recursive:true});if(c.stage==='ugc'){
+  execFileSync('ffmpeg',['-nostdin','-v','error','-f','lavfi','-i','color=c=blue:s=180x320:r=12','-f','lavfi','-i','sine=frequency=440:sample_rate=44100','-t','10','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-shortest',file],{windowsHide:true,timeout:30000});
+  await emit({type:'checkpoint',checkpoint:cp});if(kind==='overlap')stopUpload(f);if(kind==='operator')await operatorOff(f);else{const recovery=new ProductionRecovery(f.store,f.repos);const fail=f.service.getJob(f.batch.jobs[1]!.id);fail.state='NEEDS_FIX';fail.error='known failure';f.service.saveJob(fail);recovery.failed(fail);}
+  const result={...cp,completed:true,downloadedPath:file,downloadedSha256:sha256(readFileSync(file))};await emit({type:'checkpoint',checkpoint:result});return {type:'downloaded',checkpoint:result};
+ }const tags=' #ของฮิตแอปส้ม #ShopeeVideoTH #รองเท้า #แฟชั่น',caption='ก'.repeat(145-Array.from(tags).length)+tags;writeFileSync(file,'[POST_TEXT]'+caption+'[/POST_TEXT]');const result={...cp,completed:true,textPath:file,textSha256:sha256('[POST_TEXT]'+caption+'[/POST_TEXT]')};await emit({type:'checkpoint',checkpoint:result});return {type:'text',checkpoint:result};},async close(){}};let coordinator=new ContentCoordinator(f.service,createMetaBrokerRunner({transport}));try{
+  await coordinator.tick();const id=calls[0]!.jobId,video=f.service.getJob(id).videoAssetId;assert.equal(f.service.getJob(id).stage,'caption');assert.equal(new ProductionDrain(f.store,f.repos).status().remaining,1);
+  await coordinator.stop();coordinator=new ContentCoordinator(f.service,createMetaBrokerRunner({transport}));await coordinator.tick();assert.deepEqual(calls.map(c=>c.stage),['ugc','caption']);assert.equal(f.service.getJob(id).videoAssetId,video);assert.equal(f.service.getJob(id).state,'APPROVED');assert.equal(f.store.packages().filter(p=>p.jobId===id&&p.status==='READY').length,1);assert.equal(new ProductionRecovery(f.store,f.repos).chain(id)!.retriesUsed,1);assert.equal(new ProductionDrain(f.store,f.repos).status().remaining,0);await coordinator.tick();assert.equal(calls.length,2);assert.equal(f.q.policy().value.publishingEnabled,false);
+ }finally{await coordinator.stop();f.close();}});
+
+test('operator OFF transfers only its configured automatic video retry across restart and never admits the next product',async()=>{
+ const f=await fixture(),calls:MetaCommand[]=[],transport:MetaBrokerTransport={async run(command,emit){calls.push(command);const cp=checkpoint(command);await emit({type:'submitting',checkpoint:cp});if(calls.length===1)await operatorOff(f);const invalid={...cp,completedInvalid:true};await emit({type:'checkpoint',checkpoint:invalid});return {type:'invalid',checkpoint:invalid,reason:'Verified synthetic invalid video'};},async close(){}};
+ let coordinator=new ContentCoordinator(f.service,createMetaBrokerRunner({transport}));
+ try{
+  await coordinator.tick();const original=calls[0]!,chain=new ProductionRecovery(f.store,f.repos).chain(original.jobId)!;assert.equal(chain.retriesUsed,1);assert.notEqual(chain.activeJobId,original.jobId);
+  assert.equal(new ProductionDrain(f.store,f.repos).state()!.entries[0]!.jobId,chain.activeJobId);
+  await coordinator.stop();f.service.recoverInterrupted();coordinator=new ContentCoordinator(f.service,createMetaBrokerRunner({transport}));await coordinator.tick();await coordinator.tick();
+  assert.equal(calls.length,2);assert.notEqual(calls[0]!.requestId,calls[1]!.requestId);assert.equal(calls[1]!.jobId,chain.activeJobId);assert.equal(f.service.getJob(calls[1]!.jobId).product.itemId,f.service.getJob(original.jobId).product.itemId);
+  assert.equal(new ProductionRecovery(f.store,f.repos).chain(original.jobId)!.state,'failed');assert.equal(f.q.policy().value.productionEnabled,false);assert.equal(new ProductionDrain(f.store,f.repos).status().remaining,0);
+ }finally{await coordinator.stop();f.close();}
+});

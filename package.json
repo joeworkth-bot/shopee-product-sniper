@@ -1,0 +1,48 @@
+{
+  "name": "shopee-product-sniper-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && powershell.exe -NoProfile -NonInteractive -File scripts/windows/runtime-native.ps1 -Mode Build && npm run ui:build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "ui:dev": "vite --config ui/vite.config.ts",
+    "ui:build": "vite build --config ui/vite.config.ts",
+    "ui:typecheck": "tsc -p ui/tsconfig.json --noEmit",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "poc": "node dist/src/cli.js",
+    "runtime:start": "node dist/src/runtime/launcher.js start",
+    "runtime:stop": "node dist/src/runtime/launcher.js stop",
+    "runtime:status": "node dist/src/runtime/launcher.js status",
+    "runtime:autostart": "node dist/src/runtime/launcher.js autostart",
+    "runtime:resume": "node dist/src/runtime/launcher.js resume",
+    "runtime:maintenance": "node dist/src/runtime/launcher.js maintenance",
+    "bench": "npm run build && node dist/bench/run.js",
+    "probe:build": "npm run build && node experiments/extension-probe/build.mjs",
+    "probe:import": "node experiments/extension-probe/import.mjs",
+    "collector-extension:build": "npm run build && node experiments/collector-extension/build.mjs",
+    "check": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "fastify": "^5.12.5",
+    "motion": "14.1.0",
+    "pino": "^10.0.0",
+    "playwright": "^1.58.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "~5.9.0",
+    "vite": "^8.3.1"
+  }
+}

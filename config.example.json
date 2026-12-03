@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "channel": "chromium",
+  "scheduleHours": [0],
+  "maxPages": 20,
+  "storeBudgetMs": 300000,
+  "pageTimeoutMs": 120000,
+  "minNavigationGapMs": 15000,
+  "stores": [
+    {
+      "key": "havaianas",
+      "name": "Havaianas",
+      "url": "https://shopee.co.th/havaianas_officialshop?page=0&sortBy=ctime&tab=0",
+      "shopId": "239503851",
+      "limit": 50,
+      "traits": ["many-extra", "multi-page"]
+    },
+    { "key": "oofos", "name": "OOFOS", "url": "https://shopee.co.th/oofos_officialstore?page=0&sortBy=ctime&tab=0", "shopId": "101506559", "limit": 50, "traits": [] },
+    { "key": "souta", "name": "Souta Shoes", "url": "https://shopee.co.th/souta.shoes?page=0&sortBy=ctime&tab=0", "shopId": "722623247", "limit": 50, "traits": ["few-extra"] },
+    { "key": "mago", "name": "Mago", "url": "https://shopee.co.th/magofootwear?page=0&sortBy=ctime&tab=0", "shopId": "15882477", "limit": 50, "traits": [] },
+    {
+      "key": "pose",
+      "name": "POSE",
+      "url": "https://shopee.co.th/poseehome.th?page=0&sortBy=ctime&tab=0",
+      "shopId": "145990058",
+      "limit": 50,
+      "traits": []
+    }
+  ]
+}
